@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Auto Fill Name v3</title>
+  <link rel="icon" href="img/icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="intro-on">
+  <!-- Intro logo QuickForm: chạy mỗi lần mở panel, bấm để bỏ qua -->
+  <div id="qf-intro" class="qf-wait" role="presentation" aria-label="QuickForm Suite">
+    <svg id="qfLogo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 180" aria-hidden="true">
+      <defs>
+        <clipPath id="qfShineClip"><rect id="qfShineBar" x="0" y="0" width="34" height="60"/></clipPath>
+        <clipPath id="qfTextClip"><rect id="qfTextEdge" x="118" y="-200" width="2000" height="600"/></clipPath>
+      </defs>
+      <g id="qfAll">
+        <g id="qfIconMove">
+          <g id="qfIconBreathe" class="qf-fb">
+            <g transform="translate(-20,-5) scale(.72)">
+              <g id="qfSpin" class="qf-fb">
+              <g id="qfCluster" class="qf-fb">
+                <circle class="qf-dot qf-fb" cx="100" cy="100" r="43" fill="#49CE99" opacity=".92"/>
+                <circle class="qf-dot qf-fb" cx="156" cy="100" r="43" fill="#49CE99" opacity=".86"/>
+                <circle class="qf-dot qf-fb" cx="100" cy="156" r="43" fill="#16945F" opacity=".92"/>
+                <circle class="qf-dot qf-fb" cx="156" cy="156" r="43" fill="#16945F" opacity=".86"/>
+              </g>
+              </g>
+            </g>
+          </g>
+        </g>
+        <text id="qfMain" x="175" y="97" font-family="Inter,Arial,sans-serif" font-size="75" font-weight="700" letter-spacing="-3" fill="#F5FAF7">QuickForm</text>
+        <text id="qfSuite" x="180" y="138" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="600" letter-spacing="8" fill="#34D399">SUITE</text>
+        <g id="qfShine" clip-path="url(#qfShineClip)"></g>
+      </g>
+      <g id="qfFxMove">
+        <g id="qfSwirl" fill="none" stroke-linecap="round">
+          <circle class="qf-ring qf-fb" cx="72.16" cy="87.16" r="62" stroke="#34D399" stroke-width="3"   pathLength="100" stroke-dasharray="0 100" opacity="0"/>
+          <circle class="qf-ring qf-fb" cx="72.16" cy="87.16" r="71" stroke="#49CE99" stroke-width="2.2" pathLength="100" stroke-dasharray="0 100" opacity="0"/>
+          <circle class="qf-ring qf-fb" cx="72.16" cy="87.16" r="80" stroke="#F5FAF7" stroke-width="1.4" pathLength="100" stroke-dasharray="0 100" opacity="0"/>
+          <circle class="qf-ring qf-fb" cx="72.16" cy="87.16" r="90" stroke="#34D399" stroke-width="1"   pathLength="100" stroke-dasharray="0 100" opacity="0"/>
+        </g>
+        <g id="qfStreaks" stroke-linecap="round">
+          <line class="qf-streak" x1="132" y1="66"  x2="250" y2="66"  stroke="#34D399" stroke-width="2.5" opacity="0"/>
+          <line class="qf-streak" x1="140" y1="87"  x2="300" y2="87"  stroke="#F5FAF7" stroke-width="1.6" opacity="0"/>
+          <line class="qf-streak" x1="132" y1="108" x2="230" y2="108" stroke="#49CE99" stroke-width="2.5" opacity="0"/>
+        </g>
+      </g>
+    </svg>
+  </div>
+
+  <div class="app">
+    <header class="topbar">
+      <img src="img/icon.png" alt="" class="logo" />
+      <div class="brand">
+        <div class="name">Auto Fill Name <span class="pill">v3</span></div>
+        <div class="sub">QuickForm Suite · Điền chữ &amp; ảnh hàng loạt</div>
+      </div>
+      <button id="donateBtn" class="heart-btn" type="button" title="Ủng hộ tác giả">
+        <svg viewBox="2 2 20 18.5" width="12" height="11" aria-hidden="true"><path d="M12 20.5l-1.3-1.2C5.4 14.5 2 11.4 2 7.6 2 4.5 4.4 2 7.5 2c1.7 0 3.4.8 4.5 2.1C13.1 2.8 14.8 2 16.5 2 19.6 2 22 4.5 22 7.6c0 3.8-3.4 6.9-8.7 11.7L12 20.5z" fill="currentColor"/></svg>
+      </button>
+      <button id="helpBtn" class="help-btn" type="button" title="Hướng dẫn từng bước">?</button>
+      <button id="reloadBtn" class="reload-btn" type="button" title="Tải lại panel với bản mới nhất">
+        <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Cập nhật
+      </button>
+      <span id="conn" class="conn" title=""></span>
+    </header>
+
+    <!-- 2 chế độ -->
+    <nav class="modes" role="tablist">
+      <button class="mode" data-mode="text"><span class="mode-ic">T</span>Chỉ chữ</button>
+      <button class="mode" data-mode="image"><span class="mode-ic">T<i>▣</i></span>Chữ + Ảnh</button>
+    </nav>
+
+    <div id="banner" class="banner hidden"></div>
+
+    <!-- ===== Dữ liệu ===== -->
+    <section class="block" id="b1">
+      <div class="block-head"><b class="num"></b><span>Dữ liệu</span><button id="sampleBtn" class="head-link">↓ Tải Excel mẫu</button><i class="tick"></i></div>
+      <label id="drop" class="drop">
+        <input id="fileInput" type="file" accept=".csv,.txt,.tsv,.xlsx,.xls" hidden />
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 16V4m0 0-4 4m4-4 4 4M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Chọn hoặc kéo thả file CSV / Excel</span>
+      </label>
+      <div id="dataInfo" class="file-line hidden">
+        <span class="file-ic">▤</span>
+        <div class="file-txt"><div id="dataName" class="file-name"></div><div id="dataMeta" class="muted"></div></div>
+        <button id="tableToggle" class="btn-mini">Xem</button>
+        <button id="dataClear" class="icon-btn" title="Bỏ dữ liệu">✕</button>
+      </div>
+      <div id="tableBox" class="hidden"><div class="table-wrap"><table id="dataTable"></table></div></div>
+      <div id="dataWarn" class="warn-list"></div>
+      <button id="pasteToggle" class="link-btn">hoặc dán từ Google Sheets</button>
+      <div id="pasteBox" class="hidden">
+        <textarea id="pasteArea" rows="4" placeholder="Copy các ô trong Google Sheets / Excel rồi dán vào đây"></textarea>
+        <button id="pasteApply" class="btn-secondary">Dùng dữ liệu đã dán</button>
+      </div>
+    </section>
+
+    <!-- ===== Khung chữ ===== -->
+    <section class="block" id="b2">
+      <div class="block-head"><b class="num"></b><span>Khung chữ</span><i class="tick"></i></div>
+      <button id="scanText" class="btn-secondary">Lấy khung chữ đang chọn</button>
+      <div id="textInfo" class="info"></div>
+      <div id="textSlots" class="slots"></div>
+    </section>
+
+    <!-- ===== Khung ảnh (chỉ ở chế độ Chữ + Ảnh) ===== -->
+    <section class="block" id="b3">
+      <div class="block-head"><b class="num"></b><span>Khung ảnh</span><i class="tick"></i></div>
+      <button id="scanImage" class="btn-secondary">Lấy khung ảnh đang chọn</button>
+      <div id="imageInfo" class="info"></div>
+      <div id="imageSlots" class="slots"></div>
+      <div class="seg mt" data-name="imgMode">
+        <button data-v="fill">Lấp đầy khung (cắt)</button><button data-v="fit">Vừa khung (không cắt)</button>
+      </div>
+      <label id="imgDrop" class="drop drop-sm mt">
+        <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        <span>Kéo thả thư mục ảnh vào đây</span>
+      </label>
+      <div class="path-row mt"><span class="path-lab">Thư mục ảnh</span><span id="imgFolder" class="path muted">Chưa chọn</span><button id="imgPick" class="btn-mini">Chọn…</button></div>
+      <div id="imgStat" class="muted"></div>
+    </section>
+
+    <!-- ===== Xem trước ===== -->
+    <section class="block hidden" id="bPrev">
+      <div class="block-head"><span>Xem trước</span>
+        <div class="stepper">
+          <button id="pvPrev" class="icon-btn" aria-label="Dòng trước">‹</button>
+          <span id="pvRow" class="pv-row"></span>
+          <button id="pvNext" class="icon-btn" aria-label="Dòng sau">›</button>
+        </div>
+      </div>
+      <div id="thumbBox" class="thumb"><img id="thumbImg" alt="" /><div id="thumbMsg" class="thumb-msg">Đang tạo xem trước…</div></div>
+      <div id="pvMsg" class="warn-list"></div>
+    </section>
+
+    <!-- ===== Xuất ===== -->
+    <section class="block" id="b4">
+      <div class="block-head"><b class="num"></b><span>Kết quả</span><i class="tick"></i></div>
+      <div class="seg" data-name="output">
+        <button data-v="layout">Tạo trang mới kế bên</button><button data-v="file">Xuất file ảnh/PDF</button>
+      </div>
+      <div id="layoutNote" class="muted mt">Mỗi dòng tạo 1 artboard mới bên phải artboard mẫu, hết chỗ thì xuống hàng. Không xoá gì cả.</div>
+      <div id="fileOpts">
+        <div class="seg mt" data-name="format">
+          <button data-v="JPG">JPG</button><button data-v="PNG">PNG</button><button data-v="PDF">PDF</button>
+        </div>
+        <div class="path-row mt"><span class="path-lab">Lưu vào</span><span id="outFolder" class="path muted">Chưa chọn</span><button id="outPick" class="btn-mini">Chọn…</button></div>
+      </div>
+      <div class="count-row mt">
+        <span class="path-lab">Số lượng</span>
+        <div class="seg seg-sm" data-name="countMode"><button data-v="all">Tất cả</button><button data-v="n">Chỉ</button></div>
+        <input id="countN" type="number" min="1" value="1" class="count-n" />
+        <span id="countUnit" class="muted">dòng đầu</span>
+      </div>
+      <div id="checklist" class="checklist"></div>
+      <div id="progress" class="progress"><i></i></div>
+      <div id="progText" class="muted center"></div>
+      <button id="runBtn" class="btn-primary">Xuất file</button>
+      <button id="stopBtn" class="btn-secondary hidden">Dừng lại</button>
+      <button id="openOut" class="btn-secondary hidden">Mở thư mục kết quả</button>
+      <div id="log" class="log hidden"></div>
+      <div id="restoreBox" class="banner warn hidden">
+        <span>File còn khung chưa trả về sau lần chạy trước bị gián đoạn.</span>
+        <button id="restoreBtn" class="btn-mini">Khôi phục</button>
+      </div>
+    </section>
+
+    <!-- ===== Tuỳ chọn thêm ===== -->
+    <button id="advToggle" class="adv-toggle">Tuỳ chọn thêm <span>▸</span></button>
+    <section id="advBox" class="block hidden">
+      <div class="field">
+        <label for="nameCol">Tên file lấy từ cột</label>
+        <select id="nameCol"></select>
+      </div>
+      <div class="grid2">
+        <div class="field"><label for="namePrefix">Thêm phía trước</label><input id="namePrefix" placeholder="vd: Thiep_" /></div>
+        <div class="field"><label for="nameSuffix">Thêm phía sau</label><input id="nameSuffix" placeholder="vd: _2027" /></div>
+      </div>
+      <div id="nameSample" class="muted mb"></div>
+      <div class="field" id="scaleRow">
+        <label>Độ phân giải <span class="val" id="pxInfo"></span></label>
+        <div class="seg" data-name="scale">
+          <button data-v="1">1x</button><button data-v="2">2x</button><button data-v="3">3x</button><button data-v="4">4x</button><button data-v="5">5x</button><button data-v="7.76">Tối đa</button>
+        </div>
+      </div>
+      <div class="field" id="qualityRow">
+        <label for="quality">Chất lượng JPG <span id="qualityVal" class="val"></span></label>
+        <input id="quality" type="range" min="40" max="100" step="5" />
+      </div>
+      <label class="sw" id="transRow"><input type="checkbox" id="transparent" /><span></span>PNG nền trong suốt</label>
+      <div class="field">
+        <label for="fitMode">Chữ dài quá</label>
+        <select id="fitMode">
+          <option value="artboard">Tự thu nhỏ, không tràn artboard</option>
+          <option value="frame">Tự thu nhỏ, giữ bề rộng chữ mẫu</option>
+          <option value="none">Giữ nguyên cỡ chữ</option>
+        </select>
+      </div>
+      <div class="grid2">
+        <div class="field"><label for="abSel">Artboard</label><select id="abSel"></select></div>
+        <div class="field" id="dupRow">
+          <label for="dupMode">Trùng tên file</label>
+          <select id="dupMode">
+            <option value="suffix">Thêm (2), (3)…</option>
+            <option value="overwrite">Ghi đè</option>
+            <option value="skip">Bỏ qua</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label for="rowFrom">Từ dòng</label><input id="rowFrom" type="number" min="1" /></div>
+        <div class="field"><label for="rowTo">Đến dòng</label><input id="rowTo" type="number" min="1" /></div>
+      </div>
+      <label class="sw"><input type="checkbox" id="hasHeader" checked /><span></span>Dòng đầu là tiêu đề cột</label>
+    </section>
+
+    <footer class="footer">
+      QuickForm Suite · Phát triển bởi Đại Nguyễn · <span id="appVer"></span><br />
+      Góp ý &amp; báo lỗi: <a href="mailto:Nguyentandaizzz@gmail.com">Nguyentandaizzz@gmail.com</a>
+    </footer>
+  </div>
+
+  <!-- Banner ủng hộ (trang quickform-notice) -->
+  <div id="notice" class="notice hidden">
+    <div class="notice-load">Đang tải…</div>
+    <button id="noticeClose" class="notice-close" title="Đóng">✕</button>
+  </div>
+
+  <!-- Hướng dẫn từng bước -->
+  <div id="guide" class="modal hidden">
+    <div class="modal-card guide-card">
+      <div class="guide-top">
+        <span id="guideStep" class="muted"></span>
+        <button id="guideClose" class="icon-btn" title="Đóng">✕</button>
+      </div>
+      <div id="guideArt" class="guide-art"></div>
+      <div id="guideTitle" class="modal-title"></div>
+      <div id="guideText" class="modal-text"></div>
+      <div id="guideDots" class="guide-dots"></div>
+      <div class="modal-actions">
+        <button id="guidePrev" class="btn-secondary">Quay lại</button>
+        <button id="guideNext" class="btn-primary">Tiếp</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hộp xác nhận -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-card">
+      <div id="modalTitle" class="modal-title"></div>
+      <div id="modalText" class="modal-text"></div>
+      <div class="modal-actions">
+        <button id="modalCancel" class="btn-secondary">Huỷ</button>
+        <button id="modalOk" class="btn-primary">Đồng ý</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/CSInterface.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/guide.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/intro.js"></script>
+</body>
+</html>
