@@ -774,13 +774,17 @@ function AFN_b64decode(s) {
 }
 
 // ---------------- Ảnh xem trước nhỏ ----------------
-/** Điền 1 dòng, xuất PNG nhỏ của artboard, trả về data URI, rồi trả file về như cũ */
+/**
+ * Điền 1 dòng, xuất 1 PNG nhỏ của artboard ra thư mục tạm, rồi trả về ĐƯỜNG DẪN file.
+ * KHÔNG mã hoá base64 trong Illustrator nữa (việc đó rất nặng, dễ làm Illustrator hết bộ nhớ
+ * và crash với file nhiều chi tiết). Panel tự đọc & mã hoá ảnh — nhẹ hơn nhiều.
+ */
 function AFN_thumb(spec) {
     var doc = AFN_doc();
     if (!doc) return AFN_err("NO_DOC");
     var uil = app.userInteractionLevel;
     app.userInteractionLevel = UserInteractionLevel.DONTDISPLAYALERTS;
-    var warnings = [], data = "";
+    var warnings = [], path = "";
     try {
         AFN_undoApplied();
         warnings = AFN_applyRow(doc, spec);
@@ -788,18 +792,20 @@ function AFN_thumb(spec) {
         var prevAb = doc.artboards.getActiveArtboardIndex();
         doc.artboards.setActiveArtboardIndex(ab);
         var r = doc.artboards[ab].artboardRect, w = r[2] - r[0], h = r[1] - r[3];
-        var px = spec.maxPx || 520;
+        var px = spec.maxPx || 440;
         var pct = Math.max(1, Math.min(100, Math.floor(px / Math.max(w, h) * 100 * 100) / 100));
+        // dọn các file thumb cũ còn sót
+        try {
+            var old = Folder.temp.getFiles("afn_thumb_*.png");
+            for (var oi = 0; oi < old.length; oi++) { try { old[oi].remove(); } catch (eo) {} }
+        } catch (ec) {}
         var f = new File(Folder.temp.fsName + "/afn_thumb_" + new Date().getTime() + ".png");
         var po = new ExportOptionsPNG24();
         po.antiAliasing = true; po.transparency = false; po.artBoardClipping = true;
         po.horizontalScale = pct; po.verticalScale = pct;
         doc.exportFile(f, ExportType.PNG24, po);
         if (!f.exists) { var alt = AFN_findExported(f); if (alt) f = alt; }
-        if (f.exists) {
-            f.encoding = "BINARY"; f.open("r"); var bin = f.read(); f.close(); f.remove();
-            data = "data:image/png;base64," + AFN_b64encode(bin);
-        }
+        path = f.exists ? f.fsName : "";
         try { doc.artboards.setActiveArtboardIndex(prevAb); } catch (e) {}
     } catch (e) {
         AFN_undoApplied(); app.userInteractionLevel = uil;
@@ -807,7 +813,7 @@ function AFN_thumb(spec) {
     }
     AFN_undoApplied();
     app.userInteractionLevel = uil;
-    return AFN_ok({ img: data, warnings: warnings });
+    return AFN_ok({ path: path, warnings: warnings });
 }
 
 // ---------------- Nhận ảnh kéo thả từ panel (ghi vào thư mục tạm) ----------------

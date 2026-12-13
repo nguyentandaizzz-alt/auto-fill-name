@@ -129,14 +129,18 @@
     <!-- ===== Xem trước ===== -->
     <section class="block hidden" id="bPrev">
       <div class="block-head"><span>Xem trước</span>
+        <button id="pvToggle" class="btn-mini" title="Bật/tắt ảnh xem trước">Tắt</button>
         <div class="stepper">
           <button id="pvPrev" class="icon-btn" aria-label="Dòng trước">‹</button>
           <span id="pvRow" class="pv-row"></span>
           <button id="pvNext" class="icon-btn" aria-label="Dòng sau">›</button>
         </div>
       </div>
-      <div id="thumbBox" class="thumb"><img id="thumbImg" alt="" /><div id="thumbMsg" class="thumb-msg">Đang tạo xem trước…</div></div>
-      <div id="pvMsg" class="warn-list"></div>
+      <div id="pvBody">
+        <div id="thumbBox" class="thumb"><img id="thumbImg" alt="" /><div id="thumbMsg" class="thumb-msg">Đang tạo xem trước…</div></div>
+        <div id="pvMsg" class="warn-list"></div>
+      </div>
+      <div id="pvOff" class="muted center hidden">Đã tắt xem trước. Bấm <b>Bật</b> nếu muốn xem thử trước khi chạy.</div>
     </section>
 
     <!-- ===== Xuất ===== -->

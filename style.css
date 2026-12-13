@@ -172,6 +172,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .head-link:hover { text-decoration: underline; }
 .head-link + .tick { margin-left: 8px; }
 .block-head .stepper { margin-left: auto; }
+.block-head #pvToggle { margin-left: auto; }
+.block-head #pvToggle + .stepper { margin-left: 8px; }
 .slots { margin-top: 6px; }
 .drop-sm { padding: 8px !important; font-weight: 500 !important; font-size: 11.5px; }
 

@@ -5,7 +5,7 @@
 // Developed by Đại Nguyễn
 // =====================================================
 (function () {
-  var APP_VERSION = "3.0.0";
+  var APP_VERSION = "3.0.1";
   var STORE_KEY = "afn3.settings";
   var $ = function (id) { return document.getElementById(id); };
   function each(list, fn) { Array.prototype.forEach.call(list, fn); }
@@ -18,7 +18,7 @@
   // ---------- Cài đặt (nhớ giữa các lần mở) ----------
   var DEF = { mode: "text", format: "JPG", scale: "2", quality: 90, transparent: false, dupMode: "suffix", outFolder: "", imgFolder: "",
               namePrefix: "", nameSuffix: "", hasHeader: true, fit: "artboard", imgMode: "fill", guided: false,
-              output: "layout", countMode: "all", countN: 1 };
+              output: "layout", countMode: "all", countN: 1, preview: true };
   var DONATE_URL = "https://github.com/nguyentandaizzz-alt/quickform-notice";
   var S = JSON.parse(JSON.stringify(DEF));
   try { var sv = JSON.parse(localStorage.getItem(STORE_KEY) || "null"); if (sv) for (var k in sv) if (k in DEF) S[k] = sv[k]; } catch (e) {}
@@ -486,28 +486,49 @@
     if (pvIndex >= rows.length) pvIndex = rows.length - 1;
     if (pvIndex < 0) pvIndex = 0;
     $("pvRow").textContent = "Dòng " + rows[pvIndex].n + "/" + allRows().length;
+    var on = S.preview !== false;
+    $("pvToggle").textContent = on ? "Tắt" : "Bật";
+    $("pvBody").classList.toggle("hidden", !on);
+    $("pvOff").classList.toggle("hidden", on);
+    if (!on) return;
     if (!cs) { $("thumbMsg").textContent = "Xem trước hiện khi mở trong Illustrator"; return; }
     clearTimeout(thumbTimer);
     $("thumbBox").classList.add("busy"); $("thumbMsg").textContent = "Đang tạo xem trước…";
-    thumbTimer = setTimeout(makeThumb, 600);
+    thumbTimer = setTimeout(makeThumb, 700);
   }
   function makeThumb() {
     if (running) return;
     var r = dataRows()[pvIndex]; if (!r) return;
     var seq = ++thumbSeq;
     var spec = rowSpec(r.v);
-    spec.artboard = abIndex(); spec.maxPx = 560;
+    spec.artboard = abIndex(); spec.maxPx = 440;
     call("AFN_thumb", spec).then(function (o) {
       if (seq !== thumbSeq) return;
       $("thumbBox").classList.remove("busy");
       if (!o.ok) { $("thumbMsg").textContent = errText(o.error); return; }
-      if (o.img) { $("thumbImg").src = o.img; $("thumbMsg").textContent = ""; } else $("thumbMsg").textContent = "Không tạo được xem trước";
+      if (o.path) showThumbFile(o.path); else $("thumbMsg").textContent = "Không tạo được xem trước";
       $("pvMsg").innerHTML = (o.warnings || []).map(function (w) { return "<div>" + esc(w) + "</div>"; }).join("");
     }).catch(function (e) { $("thumbBox").classList.remove("busy"); $("thumbMsg").textContent = e.message || String(e); });
+  }
+  /** Đọc file PNG tạm bằng CEP (nhẹ, native) rồi hiện; không được thì dùng file:// */
+  function showThumbFile(path) {
+    var uri = null;
+    try {
+      if (window.cep && window.cep.fs && window.cep.fs.readFile) {
+        var enc = (window.cep.encoding && window.cep.encoding.Base64) || 1;
+        var res = window.cep.fs.readFile(path, enc);
+        if (res && res.err === 0 && res.data) uri = "data:image/png;base64," + res.data;
+        try { window.cep.fs.deleteFile(path); } catch (e) {}
+      }
+    } catch (e) {}
+    if (!uri) uri = "file:///" + String(path).replace(/\\/g, "/");
+    $("thumbImg").src = uri;
+    $("thumbMsg").textContent = "";
   }
   $("pvPrev").onclick = function () { pvIndex--; renderPreview(); };
   $("pvNext").onclick = function () { pvIndex++; renderPreview(); };
   $("thumbImg").onclick = function () { pvIndex++; renderPreview(); };
+  $("pvToggle").onclick = function () { S.preview = S.preview === false; save(); thumbSeq++; clearTimeout(thumbTimer); renderPreview(); };
 
   // =====================================================
   // XUẤT
